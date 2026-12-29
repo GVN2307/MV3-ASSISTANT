@@ -1,0 +1,26 @@
+# Signing secrets & personal backups (NEVER commit)
+*.keystore
+keystore.properties
+android-app/backup/
+*.env
+.env*
+
+# Large binaries & build outputs
+models/*.gguf
+models/*.json
+*.gguf
+*.apk
+*.idsig
+android-app/build/
+rust-llm/target/
+vendor/
+
+# Raw/temporary training scratch files
+training/en-tel-colloquial.xlsx
+training/raw_*.txt
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

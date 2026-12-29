@@ -1,0 +1,1437 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111113"
+    android:focusableInTouchMode="true"
+    android:descendantFocusability="beforeDescendants">
+
+    <!-- ================= MAIN APP SHELL ================= -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Clean Adaptive Top Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvHeaderTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="MV3"
+                    android:textColor="#EAE6E1"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvHeaderSub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Personal call &amp; message assistant"
+                    android:textColor="#8F8C88"
+                    android:textSize="12sp"
+                    android:paddingTop="1dp" />
+            </LinearLayout>
+
+            <!-- Shown on Home / Activity / Settings -->
+            <TextView
+                android:id="@+id/tvPrivacyPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="● Standby"
+                android:textColor="#8F8C88"
+                android:textSize="11sp"
+                android:background="@drawable/bg_btn_ghost"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp" />
+
+            <!-- Shown only on Assistant tab -->
+            <LinearLayout
+                android:id="@+id/headerAssistantActions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/btnContextPill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Context · 0"
+                    android:textColor="#EAE6E1"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_btn_ghost"
+                    android:paddingStart="11dp"
+                    android:paddingEnd="11dp"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:layout_marginEnd="6dp" />
+
+                <TextView
+                    android:id="@+id/btnClearChat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Clear"
+                    android:textColor="#D95B5B"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_btn_ghost"
+                    android:paddingStart="11dp"
+                    android:paddingEnd="11dp"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:layout_marginEnd="8dp" />
+
+                <ImageButton
+                    android:id="@+id/btnSpeakToggle"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_volume_on"
+                    android:background="@drawable/bg_circle_ghost"
+                    android:scaleType="centerInside"
+                    android:padding="8dp"
+                    android:contentDescription="Read replies aloud" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Divider (subtle on Assistant chat) -->
+        <View
+            android:id="@+id/headerDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#1E1E24"
+            android:visibility="gone" />
+
+        <!-- ================= SCROLLABLE NON-CHAT TABS (Home / Activity / Settings) ================= -->
+        <ScrollView
+            android:id="@+id/scrollMain"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="24dp">
+
+                <!-- HOME TAB -->
+                <LinearLayout
+                    android:id="@+id/panelHome"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <LinearLayout
+                        android:id="@+id/cardBusyMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_card"
+                        android:padding="18dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingBottom="14dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Busy Mode"
+                                    android:textColor="#EAE6E1"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Auto-reply to missed calls &amp; messages"
+                                    android:textColor="#8F8C88"
+                                    android:textSize="12sp"
+                                    android:paddingTop="2dp" />
+                            </LinearLayout>
+
+                            <Switch
+                                android:id="@+id/swBusyMode"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="#26262B" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingTop="14dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Smart Replies"
+                                    android:textColor="#EAE6E1"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvRamBadge"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="On-device AI · runs when needed"
+                                    android:textColor="#8F8C88"
+                                    android:textSize="12sp"
+                                    android:paddingTop="2dp" />
+                            </LinearLayout>
+
+                            <Switch
+                                android:id="@+id/swLocalModel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/btnStopAll"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:text="Stop all auto-replies"
+                            android:textAllCaps="false"
+                            android:textColor="#D95B5B"
+                            android:textStyle="bold"
+                            android:textSize="13sp"
+                            android:background="@drawable/bg_btn_ghost"
+                            android:layout_marginTop="14dp" />
+                    </LinearLayout>
+
+                    <!-- Current Status Card -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_card"
+                        android:padding="18dp"
+                        android:layout_marginTop="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Current status"
+                            android:textColor="#8F8C88"
+                            android:textSize="12sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="10dp">
+
+                            <EditText
+                                android:id="@+id/etActivity"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:singleLine="true"
+                                android:hint="In a meeting until 5:00 PM"
+                                android:textColor="#EAE6E1"
+                                android:textColorHint="#6B6864"
+                                android:textSize="14sp"
+                                android:background="@drawable/bg_input"
+                                android:padding="12dp" />
+
+                            <Button
+                                android:id="@+id/btnSaveActivity"
+                                android:layout_width="wrap_content"
+                                android:layout_height="44dp"
+                                android:minWidth="0dp"
+                                android:text="Save"
+                                android:textAllCaps="false"
+                                android:textColor="#111113"
+                                android:textStyle="bold"
+                                android:textSize="13sp"
+                                android:background="@drawable/bg_btn_primary"
+                                android:layout_marginStart="10dp"
+                                android:paddingStart="18dp"
+                                android:paddingEnd="18dp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvIntroPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="#6B6864"
+                            android:textSize="12sp"
+                            android:lineSpacingExtra="2dp"
+                            android:paddingTop="10dp" />
+                    </LinearLayout>
+
+                    <!-- Quick Talk-to-MV3 Launch Card -->
+                    <LinearLayout
+                        android:id="@+id/cardTalkToMv3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_card"
+                        android:padding="16dp"
+                        android:layout_marginTop="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Talk to MV3"
+                                android:textColor="#EAE6E1"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Ask by voice, save plans, or check inbox"
+                                android:textColor="#8F8C88"
+                                android:textSize="12sp"
+                                android:paddingTop="2dp" />
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/btnQuickVoice"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:src="@drawable/ic_waveform"
+                            android:background="@drawable/bg_circle_amber"
+                            android:scaleType="centerInside"
+                            android:padding="10dp"
+                            android:contentDescription="Start voice chat" />
+                    </LinearLayout>
+
+                    <!-- Channel Readiness Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="16dp">
+
+                        <LinearLayout
+                            android:id="@+id/cardSmsChannel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:background="@drawable/bg_card"
+                            android:padding="14dp"
+                            android:layout_marginEnd="6dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Calls &amp; SMS"
+                                android:textColor="#8F8C88"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tvSmsStatus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Checking..."
+                                android:textColor="#E5B84B"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:paddingTop="4dp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/cardWaChannel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:background="@drawable/bg_card"
+                            android:padding="14dp"
+                            android:layout_marginStart="6dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="WhatsApp &amp; Gmail"
+                                android:textColor="#8F8C88"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tvWaStatus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Checking..."
+                                android:textColor="#D95B5B"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:paddingTop="4dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardCalendarChannel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_card"
+                        android:padding="14dp"
+                        android:layout_marginTop="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Calendar"
+                            android:textColor="#8F8C88"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/tvCalendarStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Checking..."
+                            android:textColor="#8F8C88"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:paddingTop="4dp" />
+                    </LinearLayout>
+
+                    <!-- Recent Activity Preview -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingTop="22dp"
+                        android:paddingBottom="8dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Recent activity"
+                            android:textColor="#8F8C88"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvSeeAllActivity"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="See all"
+                            android:textColor="#E5B84B"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/containerRecentChats"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+
+                <!-- ACTIVITY TAB -->
+                <LinearLayout
+                    android:id="@+id/panelActivity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+
+                        <TextView
+                            android:id="@+id/filterAll"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="All"
+                            android:textColor="#E5B84B"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:background="@drawable/bg_pill_amber"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:id="@+id/filterUrgent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Urgent"
+                            android:textColor="#8F8C88"
+                            android:textSize="12sp"
+                            android:background="@drawable/bg_btn_ghost"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:id="@+id/filterSms"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="SMS"
+                            android:textColor="#8F8C88"
+                            android:textSize="12sp"
+                            android:background="@drawable/bg_btn_ghost"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:id="@+id/filterCalls"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Calls"
+                            android:textColor="#8F8C88"
+                            android:textSize="12sp"
+                            android:background="@drawable/bg_btn_ghost"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:id="@+id/filterWa"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Apps"
+                            android:textColor="#8F8C88"
+                            android:textSize="12sp"
+                            android:background="@drawable/bg_btn_ghost"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="History"
+                            android:textColor="#8F8C88"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/btnClearActivity"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Clear all"
+                            android:textColor="#D95B5B"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:paddingStart="8dp"
+                            android:paddingTop="2dp"
+                            android:paddingBottom="2dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/containerActivityFeed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+
+                <!-- SETTINGS TAB -->
+                <LinearLayout
+                    android:id="@+id/panelSettings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_card"
+                        android:padding="18dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Urgent alerts"
+                            android:textColor="#EAE6E1"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Forward urgent calls and messages to Telegram"
+                            android:textColor="#8F8C88"
+                            android:textSize="12sp"
+                            android:paddingTop="2dp" />
+
+                        <EditText
+                            android:id="@+id/etTgToken"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:singleLine="true"
+                            android:hint="Telegram bot token"
+                            android:textColor="#EAE6E1"
+                            android:textColorHint="#6B6864"
+                            android:textSize="13sp"
+                            android:background="@drawable/bg_input"
+                            android:padding="12dp"
+                            android:layout_marginTop="12dp" />
+
+                        <EditText
+                            android:id="@+id/etTgChatId"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:singleLine="true"
+                            android:hint="Telegram chat ID"
+                            android:inputType="numberSigned"
+                            android:textColor="#EAE6E1"
+                            android:textColorHint="#6B6864"
+                            android:textSize="13sp"
+                            android:background="@drawable/bg_input"
+                            android:padding="12dp"
+                            android:layout_marginTop="8dp" />
+
+                        <Button
+                            android:id="@+id/btnSaveTg"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:text="Save &amp; send alert check"
+                            android:textAllCaps="false"
+                            android:textColor="#111113"
+                            android:textStyle="bold"
+                            android:textSize="13sp"
+                            android:background="@drawable/bg_btn_primary"
+                            android:layout_marginTop="12dp" />
+
+                        <TextView
+                            android:id="@+id/tvTgStatus"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="#8F8C88"
+                            android:textSize="11sp"
+                            android:paddingTop="8dp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_card"
+                        android:padding="18dp"
+                        android:layout_marginTop="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Family DND override &amp; Gaming Mode"
+                            android:textColor="#EAE6E1"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Comma-separated family names or numbers that break through Do Not Disturb on urgent messages."
+                            android:textColor="#8F8C88"
+                            android:textSize="11sp"
+                            android:paddingTop="4dp" />
+
+                        <EditText
+                            android:id="@+id/etFamilyContacts"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="e.g. Mom, Dad, +919876543210"
+                            android:inputType="text"
+                            android:textColor="#EAE6E1"
+                            android:textColorHint="#6B6864"
+                            android:textSize="13sp"
+                            android:background="@drawable/bg_input"
+                            android:padding="12dp"
+                            android:layout_marginTop="10dp" />
+
+                        <Button
+                            android:id="@+id/btnSaveFamily"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:text="Save family VIP list"
+                            android:textAllCaps="false"
+                            android:textColor="#111113"
+                            android:textStyle="bold"
+                            android:textSize="13sp"
+                            android:background="@drawable/bg_btn_primary"
+                            android:layout_marginTop="10dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="10dp">
+
+                            <Button
+                                android:id="@+id/btnDndAccess"
+                                android:layout_width="0dp"
+                                android:layout_height="40dp"
+                                android:layout_weight="1"
+                                android:text="DND access"
+                                android:textAllCaps="false"
+                                android:textColor="#EAE6E1"
+                                android:textSize="12sp"
+                                android:background="@drawable/bg_btn_ghost"
+                                android:layout_marginEnd="6dp" />
+
+                            <Button
+                                android:id="@+id/btnUsageAccess"
+                                android:layout_width="0dp"
+                                android:layout_height="40dp"
+                                android:layout_weight="1"
+                                android:text="Gaming detect"
+                                android:textAllCaps="false"
+                                android:textColor="#EAE6E1"
+                                android:textSize="12sp"
+                                android:background="@drawable/bg_btn_ghost"
+                                android:layout_marginStart="6dp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvSafetyExtrasStatus"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="#8F8C88"
+                            android:textSize="11sp"
+                            android:paddingTop="8dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_card"
+                        android:padding="18dp"
+                        android:layout_marginTop="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Permissions &amp; access"
+                            android:textColor="#EAE6E1"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Allow MV3 to handle calls, SMS, WhatsApp, Gmail, and voice"
+                            android:textColor="#8F8C88"
+                            android:textSize="12sp"
+                            android:paddingTop="2dp" />
+
+                        <Button
+                            android:id="@+id/btnWaAccess"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:text="Notification Access"
+                            android:textAllCaps="false"
+                            android:textColor="#EAE6E1"
+                            android:textSize="13sp"
+                            android:background="@drawable/bg_btn_ghost"
+                            android:layout_marginTop="12dp" />
+
+                        <Button
+                            android:id="@+id/btnRequestPerms"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:text="Call, SMS, Mic &amp; Calendar Permissions"
+                            android:textAllCaps="false"
+                            android:textColor="#EAE6E1"
+                            android:textSize="13sp"
+                            android:background="@drawable/bg_btn_ghost"
+                            android:layout_marginTop="8dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="14dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Test contacts only"
+                                    android:textColor="#EAE6E1"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Only auto-reply to family; save drafts for everyone else"
+                                    android:textColor="#8F8C88"
+                                    android:textSize="11sp"
+                                    android:paddingTop="2dp" />
+                            </LinearLayout>
+
+                            <Switch
+                                android:id="@+id/swTestContactsOnly"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="12dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Reply to all"
+                                    android:textColor="#EAE6E1"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Saved &amp; unknown 1:1 chats when Busy Mode is ON (never groups/banks/promos; switched-off contacts stay off)"
+                                    android:textColor="#8F8C88"
+                                    android:textSize="11sp"
+                                    android:paddingTop="2dp" />
+                            </LinearLayout>
+
+                            <Switch
+                                android:id="@+id/swReplyAll"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="10dp">
+
+                            <EditText
+                                android:id="@+id/etAddTestContact"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:singleLine="true"
+                                android:hint="Test contact name or number"
+                                android:textColor="#EAE6E1"
+                                android:textColorHint="#6B6864"
+                                android:textSize="13sp"
+                                android:background="@drawable/bg_input"
+                                android:padding="10dp" />
+
+                            <Button
+                                android:id="@+id/btnAddTestContact"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:minWidth="0dp"
+                                android:text="Add"
+                                android:textAllCaps="false"
+                                android:textColor="#111113"
+                                android:textStyle="bold"
+                                android:textSize="12sp"
+                                android:background="@drawable/bg_btn_primary"
+                                android:layout_marginStart="8dp"
+                                android:paddingStart="14dp"
+                                android:paddingEnd="14dp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/containerContactSwitches"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginTop="10dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardRamMonitor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_card"
+                        android:padding="18dp"
+                        android:layout_marginTop="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="On-device AI"
+                                android:textColor="#EAE6E1"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvRamLlmBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Ready"
+                                android:textColor="#E5B84B"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="4dp"
+                            android:orientation="horizontal"
+                            android:background="#26262B"
+                            android:layout_marginTop="12dp">
+
+                            <View
+                                android:id="@+id/barRamUsed"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="50"
+                                android:background="#E5B84B" />
+
+                            <View
+                                android:id="@+id/barRamFree"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="50"
+                                android:background="#26262B" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingTop="8dp">
+
+                            <TextView
+                                android:id="@+id/tvRamAvail"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="-- GB available"
+                                android:textColor="#8F8C88"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvRamUsedTotal"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text=""
+                                android:textColor="#6B6864"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvRamAlert"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Runs privately on your phone only when replying."
+                            android:textColor="#6B6864"
+                            android:textSize="12sp"
+                            android:paddingTop="6dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_card"
+                        android:padding="18dp"
+                        android:layout_marginTop="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Privacy &amp; data"
+                            android:textColor="#EAE6E1"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="All conversations, notes, calls, and replies stay on this device."
+                            android:textColor="#8F8C88"
+                            android:textSize="12sp"
+                            android:lineSpacingExtra="2dp"
+                            android:paddingTop="4dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="MV3 · Version 2.0.0"
+                            android:textColor="#6B6864"
+                            android:textSize="11sp"
+                            android:paddingTop="12dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ================= FULL-SCREEN AI CHAT ASSISTANT TAB ================= -->
+        <LinearLayout
+            android:id="@+id/panelAssistant"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Full-height scrolling conversation -->
+            <ScrollView
+                android:id="@+id/svChat"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:id="@+id/containerAssistantChat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="16dp" />
+            </ScrollView>
+
+            <!-- Modern ChatGPT/Gemini Floating Pill Composer -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="6dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_composer"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <ImageButton
+                        android:id="@+id/btnPlusAction"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:src="@drawable/ic_plus"
+                        android:background="@drawable/bg_circle_ghost"
+                        android:scaleType="centerInside"
+                        android:padding="8dp"
+                        android:contentDescription="Quick actions" />
+
+                    <EditText
+                        android:id="@+id/etMemoryInput"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:hint="Message MV3..."
+                        android:textColor="#EAE6E1"
+                        android:textColorHint="#7A7671"
+                        android:textSize="15sp"
+                        android:maxLines="4"
+                        android:imeOptions="actionSend"
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp" />
+
+                    <!-- Inline dictation mic -->
+                    <ImageButton
+                        android:id="@+id/btnMicChat"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@drawable/ic_mic"
+                        android:tint="#EAE6E1"
+                        android:background="@android:color/transparent"
+                        android:scaleType="centerInside"
+                        android:padding="7dp"
+                        android:layout_marginEnd="4dp"
+                        android:contentDescription="Voice input" />
+
+                    <!-- Morphs between Live Voice Mode (waveform) & Send Arrow -->
+                    <ImageButton
+                        android:id="@+id/btnComposerAction"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/ic_waveform"
+                        android:background="@drawable/bg_circle_amber"
+                        android:scaleType="centerInside"
+                        android:padding="9dp"
+                        android:contentDescription="Voice mode or send" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="On-device AI · Private · Responses stay on this phone"
+                    android:textColor="#5C5955"
+                    android:textSize="10sp"
+                    android:paddingTop="5dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Bottom Navigation -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="62dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_nav"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:id="@+id/tabHome"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/iconHome"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_home"
+                    android:tint="#E5B84B"
+                    android:contentDescription="Home" />
+
+                <TextView
+                    android:id="@+id/labelHome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Home"
+                    android:textColor="#E5B84B"
+                    android:textStyle="bold"
+                    android:textSize="10sp"
+                    android:paddingTop="3dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tabAssistant"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/iconAssistant"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_assistant"
+                    android:tint="#8F8C88"
+                    android:contentDescription="Assistant" />
+
+                <TextView
+                    android:id="@+id/labelAssistant"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Assistant"
+                    android:textColor="#8F8C88"
+                    android:textSize="10sp"
+                    android:paddingTop="3dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tabActivity"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/iconActivity"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_activity"
+                    android:tint="#8F8C88"
+                    android:contentDescription="Activity" />
+
+                <TextView
+                    android:id="@+id/labelActivity"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Activity"
+                    android:textColor="#8F8C88"
+                    android:textSize="10sp"
+                    android:paddingTop="3dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tabSettings"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/iconSettings"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_settings"
+                    android:tint="#8F8C88"
+                    android:contentDescription="Settings" />
+
+                <TextView
+                    android:id="@+id/labelSettings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Settings"
+                    android:textColor="#8F8C88"
+                    android:textSize="10sp"
+                    android:paddingTop="3dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ================= LIVE VOICE MODE OVERLAY ================= -->
+    <LinearLayout
+        android:id="@+id/overlayVoiceMode"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:background="#F50E0E10"
+        android:padding="28dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="MV3 Voice"
+                android:textColor="#EAE6E1"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvVoiceHintTop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="● Live"
+                android:textColor="#E5B84B"
+                android:textSize="11sp"
+                android:background="@drawable/bg_pill_amber"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Pulsing AI Voice Orb -->
+        <FrameLayout
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:layout_gravity="center">
+
+            <View
+                android:id="@+id/voiceOrbRing"
+                android:layout_width="220dp"
+                android:layout_height="220dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_orb_ring" />
+
+            <View
+                android:id="@+id/voiceOrbCore"
+                android:layout_width="138dp"
+                android:layout_height="138dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_orb_glow" />
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_waveform"
+                android:contentDescription="Voice state" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvVoiceState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Listening..."
+            android:textColor="#EAE6E1"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:paddingTop="28dp" />
+
+        <TextView
+            android:id="@+id/tvVoiceCaption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Speak naturally in English or Telugu"
+            android:textColor="#A09C96"
+            android:textSize="14sp"
+            android:lineSpacingExtra="3dp"
+            android:paddingTop="12dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Bottom Voice Controls -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/btnVoiceMicRetry"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:src="@drawable/ic_mic"
+                android:background="@drawable/bg_circle_amber"
+                android:scaleType="centerInside"
+                android:padding="18dp"
+                android:layout_marginEnd="28dp"
+                android:contentDescription="Speak or interrupt" />
+
+            <ImageButton
+                android:id="@+id/btnVoiceClose"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:src="@drawable/ic_close"
+                android:background="@drawable/bg_circle_ghost"
+                android:scaleType="centerInside"
+                android:padding="18dp"
+                android:contentDescription="End voice chat" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tap mic to speak or interrupt · Tap X to return to chat"
+            android:textColor="#6B6864"
+            android:textSize="11sp"
+            android:paddingTop="16dp" />
+    </LinearLayout>
+
+</FrameLayout>
